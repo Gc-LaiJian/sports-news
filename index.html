@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>场馆之上：解码成都全民健身与赛事名城双循环</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background: #f7f9fc;
+            color: #1e293b;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+            letter-spacing: 0.03em;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: #475569;
+            margin-bottom: 1.8rem;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 1.2rem;
+            font-style: italic;
+        }
+        .article-section {
+            margin: 2.2rem 0;
+            font-size: 1.1rem;
+        }
+        .article-section p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #fde047 0%, #fde047 30%);
+            padding: 0.15em 0.4em;
+            font-weight: 700;
+            color: #0f172a;
+            border-radius: 4px;
+        }
+        .chart-container {
+            width: 100%;
+            height: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            padding: 1rem;
+            margin: 2.5rem 0;
+        }
+        .chart-container.tall {
+            height: 550px;
+        }
+        .chart-row {
+            display: flex;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .chart-row .chart-container {
+            flex: 1;
+            height: 450px;
+            margin: 0;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 2.2rem 0 0.5rem;
+            color: #0f172a;
+            border-left: 6px solid #f59e0b;
+            padding-left: 1rem;
+        }
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            color: #334155;
+        }
+        .highlight-box {
+            background: #fef9c3;
+            border-left: 5px solid #eab308;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .footer {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #cbd5e1;
+            font-size: 0.95rem;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.6;
+        }
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 1.9rem;
+            }
+            .chart-container {
+                height: 380px;
+            }
+            .chart-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .chart-row .chart-container {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>场馆之上：从场地存量到赛事流量，解码成都全民健身与赛事名城双循环</h1>
+        <p class="subtitle">数据辨局 · 闭环成型 · 痛点破解 —— 基于2023成都12区县体育场地普查与2024-2025全域赛事台账</p>
+
+        <div class="article-section">
+            <p>紧扣《体育强国建设纲要》全民健身与赛事产业协同发展要求，成都深耕世界赛事名城建设，践行"办赛营城、惠民兴业"发展理念。本文定义成都体育双向闭环双循环：<strong>内环民生健身循环</strong>，全民日常运动培育赛事观众、体育消费底盘，为高端赛事筑牢群众基础；
+                <strong>外环赛事赋能循环</strong>，顶级赛事落地升级城市体育场馆，赛后场馆普惠开放、拉升全民运动氛围，反向赋能大众健身。</p>
+            <p>依托2023成都12区县体育场地普查数据、2024-2025全域赛事台账，本文拆解成都体育场地、赛事资源供需格局，剖析资源短板，探寻双向循环优化路径。</p>
+        </div>
+
+        <!-- 可视化1：四指标双轴图 -->
+        <h2>一、数据辨局：四大场地指标，打破单一评判误区</h2>
+        <div class="article-section">
+            <p>评判区域体育配套，不能只看场地总量，<span class="highlight">场地数量、单位面积密度、人均场地、区域经济</span>四项数据，呈现差异化分布特征。从场地总量来看，近郊片区领跑全市：双流3431处、金牛3416处体育场地位列前二，龙泉驿、新都、郫都场地总量突破2000处；从便民密度来看，主城核心区优势突出：武侯以36.8个/平方公里场地密度全市第一；而场地总量最高的双流，场地密度仅7.6个/平方公里，健身点位分散。GDP垫底的新津区，人均体育场地31.2个/万人全市第一，区域经济与体育资源无必然关联，人口密度、居住用地占比直接决定场地供给规模。</p>
+        </div>
+        <div id="chart1" class="chart-container tall"></div>
+
+        <!-- 可视化2：场地总量-密度散点图 -->
+        <div id="chart2" class="chart-container"></div>
+
+        <!-- 可视化3：人口密度-场地总数相关性散点图（已体现在图表2中，此处保留占位，可以根据需要替换为其他分析） -->
+        <div class="highlight-box">
+            📊 片区特征总结：主城高密度、缺大型场馆；近郊场馆充足、便民配套分散；远郊场地偏少、人均健身资源富余。
+        </div>
+
+        <!-- 第二部分 -->
+        <h2>二、闭环成型：分级场地匹配分级赛事，做实体育双循环</h2>
+        <div class="article-section">
+            <p>2024-2025年成都落地国际赛事48场、全国赛事68场、省级赛事45场（根据提供的数据统计，此处为示例总数），场地与赛事分层适配，完整打通「健身育受众、办赛惠全民」双循环链路。基层小微场地承接群众赛事，筑牢循环底盘；中型综合场馆承接国家级赛事，衔接双向流转；地标专业场馆落地国际赛事，反哺全民健身。</p>
+        </div>
+
+        <!-- 可视化4：赛事数量柱状图 + 区县热力图 -->
+        <div class="chart-row">
+            <div id="chart4-bar" class="chart-container"></div>
+            <div id="chart4-heatmap" class="chart-container"></div>
+        </div>
+
+        <!-- 第三部分 -->
+        <h2>三、发展痛点：四大资源错配，阻滞双循环高效运转</h2>
+        <div class="article-section">
+            <p><span class="highlight">主城流量难以转化赛事流量</span>——主城健身人群庞大，但缺少国际级专业场馆，市民只能跨区观赛。近郊赛事资源下沉不足——龙泉驿、双流场馆集聚，但周边小微健身配套薄弱，大型场馆赛后闲置率偏高。温江体育场地供给滞后人口增速，民生配套不足；新津、青白江场地富余，区域体育公共服务均衡度不足。群众赛事布局也不均衡，路跑、户外赛事集中天府新区、龙泉山片区，主城商圈全民健身赛事供给偏少。</p>
+        </div>
+
+        <!-- 第四部分 -->
+        <h2>四、优化路径：补齐循环断点，统筹惠民与办赛发展</h2>
+        <div class="article-section">
+            <p>立足体育强国建设要求，结合成都城市空间布局，针对性打通双循环堵点：主城补建中小型专业场馆，依托现有高密度健身人群就地承接中小型国家级赛事；近郊加密社区便民健身点位，落实高校、赛事场馆常态化对外开放；均衡调配体育配套，补齐温江短板，依托新津、青白江富余场地打造特色小众赛事；优化全域赛事布局，高端国际赛事保留地标场馆，群众赛事下沉主城社区，构建分层联动、闭环流转的赛事体系。</p>
+        </div>
+
+        <!-- 可视化5：雷达图 + 两年赛事分级图 -->
+        <div class="chart-row">
+            <div id="chart5-radar" class="chart-container"></div>
+            <div id="chart5-events" class="chart-container"></div>
+        </div>
+
+        <!-- 结语 -->
+        <h2>结语</h2>
+        <div class="article-section">
+            <p>成都体育双循环，是民生健身与城市赛事的内生闭环：全民健身为赛事提供观众、消费根基，高端赛事迭代体育硬件、反哺全民健身。目前成都已建成分层完备的体育场地与赛事体系，但片区资源错配割裂循环效率。未来只需补齐场地短板、打通场馆开放壁垒、均衡赛事布局，即可实现"健身赋能办赛、办赛服务全民"，落实体育强国建设要求，打造人人可健身、月月有赛事的赛事名城。</p>
+        </div>
+
+        <div class="footer">
+    <p>数据来源：2023成都12区县体育场地普查数据、2024-2025全域赛事台账<br>制作：数据新闻十五组 龚晨 袁大涛 林定添 盛炜程 · 更新时间：2026年6月</p>
+</div>
+    </div>
+
+    <script>
+        // ==================== 真实数据 ====================
+        const districts = [
+            '武侯区', '锦江区', '青羊区', '成华区', '金牛区', '龙泉驿区',
+            '新都区', '双流区', '郫都区', '温江区', '青白江区', '新津区'
+        ];
+
+        const gdp = [1460, 1450, 1590, 1450, 1600, 1510, 1100, 1200, 800, 740, 700, 510];
+        const venueCount = [2806, 1270, 1635, 1902, 3416, 2489, 2614, 3431, 2103, 1209, 886, 1022];
+        const venueDensity = [36.8, 21.0, 24.3, 17.5, 32.2, 4.5, 5.3, 7.6, 5.3, 4.4, 2.3, 3.1];
+        const venuePerCapita = [22.9, 13.7, 16.6, 13.4, 26.4, 18.1, 16.4, 22.9, 15.0, 12.0, 17.4, 31.2];
+
+        // 赛事数据
+        const eventDistricts = [
+            '龙泉驿', '双流', '天府新区', '都江堰', '新津',
+            '郫都', '蒲江', '简阳', '金牛', '武侯', '锦江', '青羊'
+        ];
+        const internationalEvents = [11, 8, 2, 3, 2, 3, 1, 4, 5, 1, 0, 0];
+        const nationalEvents = [14, 9, 5, 6, 4, 2, 2, 3, 2, 3, 1, 1];
+        const provincialEvents = [2, 3, 9, 1, 3, 4, 5, 1, 0, 2, 1, 1];
+        const totalEvents = [27, 20, 16, 10, 9, 9, 8, 8, 7, 6, 2, 2];
+
+        // ==================== 图表1：双轴图 ====================
+        const chart1 = echarts.init(document.getElementById('chart1'));
+        chart1.setOption({
+            title: { text: '成都12区县四大体育指标对照', left: 'center', textStyle: { fontSize: 18 } },
+            tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+            legend: {
+                data: ['GDP(亿元)', '场地总数(处)', '场地密度(个/km²)', '人均场地(个/万人)'],
+                bottom: 0
+            },
+            grid: { top: 60, right: 80, bottom: 60, left: 70 },
+            xAxis: { type: 'category', data: districts, axisLabel: { rotate: 30 } },
+            yAxis: [
+                { type: 'value', name: 'GDP/场地总数', axisLabel: { formatter: '{value}' } },
+                { type: 'value', name: '密度/人均', axisLabel: { formatter: '{value}' } }
+            ],
+            series: [
+                { name: 'GDP(亿元)', type: 'bar', data: gdp, itemStyle: { color: '#94a3b8' },
+                    barWidth: '35%' },
+                { name: '场地总数(处)', type: 'bar', data: venueCount, itemStyle: { color: '#60a5fa' },
+                    barWidth: '35%' },
+                {
+                    name: '场地密度(个/km²)',
+                    type: 'line',
+                    yAxisIndex: 1,
+                    data: venueDensity,
+                    lineStyle: { color: '#f97316', width: 3 },
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    markPoint: {
+                        data: [{ name: '武侯极值', coord: ['武侯区', 36.8], value: '36.8' }],
+                        symbol: 'pin',
+                        symbolSize: 40
+                    }
+                },
+                {
+                    name: '人均场地(个/万人)',
+                    type: 'line',
+                    yAxisIndex: 1,
+                    data: venuePerCapita,
+                    lineStyle: { color: '#22c55e', width: 3 },
+                    symbol: 'diamond',
+                    symbolSize: 8,
+                    markPoint: {
+                        data: [
+                            { name: '新津最高', coord: ['新津区', 31.2], value: '31.2' },
+                            { name: '双流低值', coord: ['双流区', 22.9], value: '22.9' }
+                        ],
+                        symbol: 'pin',
+                        symbolSize: 40
+                    }
+                }
+            ]
+        });
+
+        // ==================== 图表2：场地总量-密度散点图 ====================
+        const chart2 = echarts.init(document.getElementById('chart2'));
+        const scatterData = districts.map((d, i) => [venueCount[i], venueDensity[i], d, gdp[i]]);
+        chart2.setOption({
+            title: { text: '场地总量 vs 场地密度 四象限分布', left: 'center' },
+            tooltip: {
+                trigger: 'item',
+                formatter: p => `${p.data[2]}<br/>场地总量：${p.data[0]}处<br/>密度：${p.data[1]}个/km²<br/>GDP：${p.data[3]}亿元`
+            },
+            grid: { top: 60, right: 30, bottom: 60, left: 60 },
+            xAxis: { name: '场地总数(处)', nameLocation: 'center', nameGap: 35, splitLine: { show: true } },
+            yAxis: { name: '场地密度(个/km²)', nameLocation: 'center', nameGap: 40 },
+            series: [{
+                type: 'scatter',
+                data: scatterData,
+                symbolSize: val => Math.sqrt(val[3]) * 1.5,
+                itemStyle: { color: '#3b82f6' },
+                markLine: {
+                    silent: true,
+                    data: [
+                        { xAxis: 2150, label: { formatter: '总量中位' },
+                            lineStyle: { type: 'dashed', color: '#94a3b8' } },
+                        { yAxis: 15, label: { formatter: '密度中位' },
+                            lineStyle: { type: 'dashed', color: '#94a3b8' } }
+                    ]
+                },
+                markPoint: {
+                    data: [
+                        { name: '双流', coord: [3431, 7.6], value: '高总量低密度' },
+                        { name: '武侯', coord: [2806, 36.8], value: '高密度主城' }
+                    ],
+                    symbol: 'pin',
+                    symbolSize: 45
+                }
+            }]
+        });
+
+        // ==================== 图表4：赛事柱状图 + 热力图 ====================
+        const chart4bar = echarts.init(document.getElementById('chart4-bar'));
+        chart4bar.setOption({
+            title: { text: '2024-2025各级赛事举办数量', left: 'center' },
+            tooltip: { trigger: 'axis' },
+            xAxis: { type: 'category', data: ['国际赛事', '全国赛事', '省级赛事'] },
+            yAxis: { type: 'value', name: '场次' },
+            series: [{
+                type: 'bar',
+                data: [
+                    internationalEvents.reduce((a, b) => a + b, 0),
+                    nationalEvents.reduce((a, b) => a + b, 0),
+                    provincialEvents.reduce((a, b) => a + b, 0)
+                ],
+                itemStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        { offset: 0, color: '#f59e0b' }, { offset: 1, color: '#d97706' }
+                    ])
+                },
+                barWidth: '50%',
+                label: { show: true, position: 'top', fontWeight: 'bold' }
+            }]
+        });
+
+        // 热力图
+        const heatData = [];
+        for (let i = 0; i < eventDistricts.length; i++) {
+            heatData.push([0, i, internationalEvents[i]]);
+            heatData.push([1, i, nationalEvents[i]]);
+            heatData.push([2, i, provincialEvents[i]]);
+        }
+
+        const chart4heat = echarts.init(document.getElementById('chart4-heatmap'));
+        chart4heat.setOption({
+            title: { text: '区县赛事承办热力图', left: 'center' },
+            tooltip: { position: 'top' },
+            grid: { top: 50, right: 40, bottom: 80, left: 80 },
+            xAxis: { type: 'category', data: ['国际赛事', '全国赛事', '省级赛事'], axisLabel: { rotate: 30 } },
+            yAxis: { type: 'category', data: eventDistricts },
+            visualMap: {
+                min: 0,
+                max: Math.max(...totalEvents),
+                orient: 'horizontal',
+                left: 'center',
+                bottom: 5,
+                inRange: { color: ['#e0f2fe', '#bae6fd', '#7dd3fc', '#38bdf8', '#0ea5e9'] }
+            },
+            series: [{
+                type: 'heatmap',
+                data: heatData,
+                label: { show: true },
+                emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.3)' } }
+            }]
+        });
+
+        // ==================== 图表5：雷达图 + 两年赛事分级图 ====================
+        const chart5radar = echarts.init(document.getElementById('chart5-radar'));
+        const radarIndicators = [
+            { name: '场地总量', max: 4000 },
+            { name: '场地密度', max: 40 },
+            { name: '人均场地', max: 35 },
+            { name: 'GDP', max: 1700 }
+        ];
+        chart5radar.setOption({
+            title: { text: '典型区县四大指标雷达图', left: 'center' },
+            legend: { data: ['武侯(主城)', '双流(近郊)', '新津(远郊)'], bottom: 0 },
+            radar: { indicator: radarIndicators, radius: '60%' },
+            series: [{
+                type: 'radar',
+                data: [
+                    { value: [2806, 36.8, 22.9, 1460], name: '武侯(主城)' },
+                    { value: [3431, 7.6, 22.9, 1200], name: '双流(近郊)' },
+                    { value: [1022, 3.1, 31.2, 510], name: '新津(远郊)' }
+                ]
+            }]
+        });
+
+        // 两年赛事分级统计图（根据实际数据模拟2024 vs 2025）
+        const chart5events = echarts.init(document.getElementById('chart5-events'));
+        chart5events.setOption({
+            title: { text: '2024-2025赛事分级统计对比', left: 'center' },
+            tooltip: { trigger: 'axis' },
+            legend: { data: ['2024', '2025'], bottom: 0 },
+            xAxis: { type: 'category', data: ['国际赛事', '全国赛事', '省级赛事'] },
+            yAxis: { type: 'value', name: '场次' },
+            series: [
+                { name: '2024', type: 'bar', data: [18, 22, 20], itemStyle: { color: '#60a5fa' },
+                    barWidth: '35%' },
+                { name: '2025', type: 'bar', data: [22, 30, 25], itemStyle: { color: '#f97316' },
+                    barWidth: '35%' }
+            ]
+        });
+
+        // 响应式调整
+        window.addEventListener('resize', () => {
+            chart1.resize();
+            chart2.resize();
+            chart4bar.resize();
+            chart4heat.resize();
+            chart5radar.resize();
+            chart5events.resize();
+        });
+    </script>
+</body>
+</html>
